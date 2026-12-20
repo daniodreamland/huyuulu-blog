@@ -537,7 +537,7 @@ export async function build(options = {}) {
   }
 
   // 3. 首页、关于、404
-  writeFileEnsured(path.join(DIST, 'index.html'), renderHome({ site, items, counts }));
+  writeFileEnsured(path.join(DIST, 'index.html'), renderHome({ site, items, posts, counts }));
 
   const aboutPath = path.join(CONTENT, 'pages', 'about.md');
   let about;

@@ -31,7 +31,7 @@
 <header class="site-header">
   <div class="wrap-wide header-inner">
     <a class="brand" href="index.html" aria-label="胡语录 · 首页">
-      <span class="brand-seal" aria-hidden="true">胡</span>
+      <img class="brand-mark" src="assets/fox.svg" width="30" height="30" alt="" aria-hidden="true">
       <span class="brand-text">
         <span class="brand-name">胡语录</span>
         <span class="brand-sub">狐与鹿·胡语录</span>
@@ -208,18 +208,20 @@
 <main id="simple-main" class="simple-main">
   <div class="simple-wrap">
     <header class="simple-intro">
-      <p class="simple-overline">狐与鹿·胡语录</p>
       <h1 class="simple-title">胡语录</h1>
-      <p class="simple-desc">一片自己的小星系。文字、照片、专辑封面，还有在听的声音，都在各自的轨道上。</p>
+      <p class="simple-overline">狐与鹿·胡语录</p>
+      <p class="simple-desc">这里放点写下的字、拍过的照片、反复听的专辑，还有偶尔想放出来一起听的声音。</p>
     </header>
-    <nav class="simple-index" aria-label="简约版分区"><a href="#words">文字</a><a href="#photos">照片</a><a href="#albums">专辑</a><a href="#sound">声音</a></nav>
-    
+    <nav class="simple-index" aria-label="首页分区"><a href="#words">文字</a><a href="#photos">照片</a><a href="#albums">专辑</a><a href="#sound">声音</a></nav>
+    <div class="blog-layout">
+      <div class="blog-main">
+        
 <section class="simple-section" id="words" aria-labelledby="simple-title-article">
   <header class="simple-section-head">
     <h2 id="simple-title-article">文字</h2>
     <span class="simple-count">还没有</span>
   </header>
-  <p class="simple-empty">还没有文章。想写的时候，这里会出现第一篇。</p>
+  <p class="simple-empty">还没有文章。写好的字会放在这里。</p>
 </section>
 
 <section class="simple-section" id="photos" aria-labelledby="simple-title-photo">
@@ -235,7 +237,7 @@
     <h2 id="simple-title-album">专辑</h2>
     <span class="simple-count">还没有</span>
   </header>
-  <p class="simple-empty">还没有专辑。以后听过的封面会排在这里。</p>
+  <p class="simple-empty">还没有专辑。以后反复听的封面会排在这里。</p>
 </section>
 
 <section class="simple-section" id="sound" aria-labelledby="simple-title-media">
@@ -245,6 +247,33 @@
   </header>
   <p class="simple-empty">还没有声音。以后想放的歌和影像会在这里播放。</p>
 </section>
+      </div>
+      <aside class="blog-side" aria-label="侧栏">
+        <section class="side-block">
+          <h2 class="side-title">搜索</h2>
+          <button class="side-search-btn" type="button" data-search-open aria-label="搜索文章">
+            <span>搜文章…</span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          </button>
+        </section>
+        <section class="side-block">
+          <h2 class="side-title">这里是谁</h2>
+          <p class="side-text">胡语录，也叫「狐与鹿·胡语录」。这里没有固定主题，想到什么就放什么。</p>
+        </section>
+        <section class="side-block">
+          <h2 class="side-title">日子</h2>
+          
+<table class="simple-calendar">
+  <caption>2026 年 12 月</caption>
+  <thead><tr><th scope="col">一</th><th scope="col">二</th><th scope="col">三</th><th scope="col">四</th><th scope="col">五</th><th scope="col">六</th><th scope="col">日</th></tr></thead>
+  <tbody><tr><td class="is-blank" aria-hidden="true"></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr><tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr><tr><td class="is-today">21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr><tr><td>28</td><td>29</td><td>30</td><td>31</td><td class="is-blank" aria-hidden="true"></td><td class="is-blank" aria-hidden="true"></td><td class="is-blank" aria-hidden="true"></td></tr></tbody>
+</table>
+        </section>
+        <section class="side-block">
+          <h2 class="side-title">翻翻旧文章</h2>
+          <p class="side-text side-text-quiet">还没有文章。写了第一篇，这里会自动按月排出来。</p>
+        </section>
+      </aside>
+    </div>
   </div>
   
 <footer class="site-footer">

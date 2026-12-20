@@ -113,7 +113,7 @@ function header(site, prefix, active) {
 <header class="site-header">
   <div class="wrap-wide header-inner">
     <a class="brand" href="${prefix}index.html" aria-label="${esc(site.title)} · 首页">
-      <span class="brand-seal" aria-hidden="true">胡</span>
+      <img class="brand-mark" src="${prefix}assets/fox.svg" width="30" height="30" alt="" aria-hidden="true">
       <span class="brand-text">
         <span class="brand-name">${esc(site.title)}</span>
         <span class="brand-sub">${esc(site.subtitle || '')}</span>
@@ -336,9 +336,9 @@ function renderPanelView(planet, items = []) {
 
 const SIMPLE_ANCHORS = { article: 'words', photo: 'photos', album: 'albums', media: 'sound' };
 const SIMPLE_EMPTY = {
-  article: '还没有文章。想写的时候，这里会出现第一篇。',
+  article: '还没有文章。写好的字会放在这里。',
   photo: '还没有照片。以后拍的会放在这里。',
-  album: '还没有专辑。以后听过的封面会排在这里。',
+  album: '还没有专辑。以后反复听的封面会排在这里。',
   media: '还没有声音。以后想放的歌和影像会在这里播放。',
 };
 
@@ -407,13 +407,82 @@ function simpleMedia(item) {
 </li>`;
 }
 
-function renderSimpleHome({ site, items = [] }) {
+/* 当前月份的纸面日历：有文章的日期会变成可点的入口。 */
+function renderSimpleCalendar(posts = []) {
+  const pad = (n) => String(n).padStart(2, '0');
+  let year;
+  let month;
+  let today;
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Shanghai',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date()).split('-').map(Number);
+    [year, month, today] = parts;
+  } catch (e) {
+    const now = new Date();
+    year = now.getFullYear();
+    month = now.getMonth() + 1;
+    today = now.getDate();
+  }
+  const monthPrefix = `${year}-${pad(month)}`;
+  const todayIso = `${monthPrefix}-${pad(today)}`;
+  const postDates = new Set(posts.map((post) => post.date).filter(Boolean));
+  const firstDow = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+  const leading = (firstDow + 6) % 7;
+  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const cells = [];
+  for (let i = 0; i < leading; i += 1) cells.push('<td class="is-blank" aria-hidden="true"></td>');
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    const iso = `${monthPrefix}-${pad(day)}`;
+    const classes = [iso === todayIso ? 'is-today' : '', postDates.has(iso) ? 'has-post' : ''].filter(Boolean).join(' ');
+    const attr = classes ? ` class="${classes}"` : '';
+    cells.push(postDates.has(iso) ? `<td${attr}><a href="#words" title="${iso} 有文章">${day}</a></td>` : `<td${attr}>${day}</td>`);
+  }
+  while (cells.length % 7 !== 0) cells.push('<td class="is-blank" aria-hidden="true"></td>');
+  const rows = [];
+  for (let i = 0; i < cells.length; i += 7) rows.push(`<tr>${cells.slice(i, i + 7).join('')}</tr>`);
+  return `
+<table class="simple-calendar">
+  <caption>${year} 年 ${month} 月</caption>
+  <thead><tr><th scope="col">一</th><th scope="col">二</th><th scope="col">三</th><th scope="col">四</th><th scope="col">五</th><th scope="col">六</th><th scope="col">日</th></tr></thead>
+  <tbody>${rows.join('')}</tbody>
+</table>`;
+}
+
+/* 侧栏归档：只有写过的月份才出现，不另做空页面。 */
+function renderSimpleArchive(posts = []) {
+  const months = new Map();
+  for (const post of posts) {
+    const key = String(post.date || '').slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(key)) continue;
+    if (!months.has(key)) months.set(key, []);
+    months.get(key).push(post);
+  }
+  if (!months.size) {
+    return '<p class="side-text side-text-quiet">还没有文章。写了第一篇，这里会自动按月排出来。</p>';
+  }
+  const rows = Array.from(months.entries())
+    .sort((a, b) => b[0].localeCompare(a[0]))
+    .map(([key, list]) => {
+      const [year, monthNumber] = key.split('-');
+      return `<li><a href="#words">${year} 年 ${Number(monthNumber)} 月<span>${list.length} 篇</span></a></li>`;
+    }).join('');
+  return `<ul class="side-archive">${rows}</ul>`;
+}
+
+function renderSimpleHome({ site, items = [], posts = [] }) {
   const groups = Object.fromEntries(PLANETS.map((p) => [p.kind, []]));
   for (const item of items) {
     if (groups[item.kind]) groups[item.kind].push(item);
   }
 
-  const indexLinks = PLANETS.map((p) => `<a href="#${SIMPLE_ANCHORS[p.kind]}">${p.name}</a>`).join('');
+  const indexLinks = PLANETS.map((p) => {
+    const count = groups[p.kind].length;
+    return `<a href="#${SIMPLE_ANCHORS[p.kind]}">${p.name}${count ? `<span>${count}</span>` : ''}</a>`;
+  }).join('');
   const sections = PLANETS.map((p) => {
     const list = groups[p.kind];
     let body = '';
@@ -432,16 +501,43 @@ function renderSimpleHome({ site, items = [] }) {
 </section>`;
   }).join('\n');
 
+  const plainIntro = site.simpleIntro || site.intro || site.description || '';
+  const sideNote = site.simpleNote || site.description || plainIntro;
+
   return `
 <main id="simple-main" class="simple-main">
   <div class="simple-wrap">
     <header class="simple-intro">
-      <p class="simple-overline">${esc(site.subtitle || '')}</p>
       <h1 class="simple-title">${esc(site.title)}</h1>
-      <p class="simple-desc">${esc(site.intro || site.description || '')}</p>
+      <p class="simple-overline">${esc(site.subtitle || '')}</p>
+      <p class="simple-desc">${esc(plainIntro)}</p>
     </header>
-    <nav class="simple-index" aria-label="简约版分区">${indexLinks}</nav>
-    ${sections}
+    <nav class="simple-index" aria-label="首页分区">${indexLinks}</nav>
+    <div class="blog-layout">
+      <div class="blog-main">
+        ${sections}
+      </div>
+      <aside class="blog-side" aria-label="侧栏">
+        <section class="side-block">
+          <h2 class="side-title">搜索</h2>
+          <button class="side-search-btn" type="button" data-search-open aria-label="搜索文章">
+            <span>搜文章…</span>${icons.search}
+          </button>
+        </section>
+        <section class="side-block">
+          <h2 class="side-title">这里是谁</h2>
+          <p class="side-text">${esc(sideNote)}</p>
+        </section>
+        <section class="side-block">
+          <h2 class="side-title">日子</h2>
+          ${renderSimpleCalendar(posts)}
+        </section>
+        <section class="side-block">
+          <h2 class="side-title">翻翻旧文章</h2>
+          ${renderSimpleArchive(posts)}
+        </section>
+      </aside>
+    </div>
   </div>
   ${footer(site, '')}
 </main>`;
@@ -449,7 +545,7 @@ function renderSimpleHome({ site, items = [] }) {
 
 /* ------------------------------- 首页：小星系 ------------------------------- */
 
-export function renderHome({ site, items = [], counts = {} }) {
+export function renderHome({ site, items = [], posts = [], counts = {} }) {
   const groups = Object.fromEntries(PLANETS.map((p) => [p.kind, []]));
   for (const item of items) {
     if (groups[item.kind]) groups[item.kind].push(item);
@@ -537,7 +633,7 @@ export function renderHome({ site, items = [], counts = {} }) {
     site,
     documentTitle: `${site.title} · ${site.subtitle || ''}`,
     description: site.description,
-    content: `${content}\n${renderSimpleHome({ site, items })}`,
+    content: `${content}\n${renderSimpleHome({ site, items, posts })}`,
     bodyClass: 'cosmos-home',
     active: 'home',
     canonicalPath: '',

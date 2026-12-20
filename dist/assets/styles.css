@@ -171,20 +171,11 @@ button {
   opacity: 0.88;
 }
 
-.brand-seal {
-  display: grid;
-  place-items: center;
+.brand-mark {
+  flex: 0 0 auto;
   width: 32px;
   height: 32px;
-  border-radius: 6px;
-  background: linear-gradient(160deg, #1c7760, #0f4a3c);
-  color: #f0e9d6;
-  font-family: var(--font-serif);
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 6px 16px -8px rgba(0, 0, 0, 0.7);
-  transform: rotate(-3deg);
+  image-rendering: pixelated;
 }
 
 .brand-text {
@@ -3248,5 +3239,705 @@ html.view-simple kbd {
 @media (prefers-reduced-motion: reduce) {
   .entrance-flash {
     animation: entrance-flash-still 0.8s both;
+  }
+}
+
+/* ==========================================================================
+   简约版 2.0：一张放在天蓝色桌面上的纸
+   —— 不是星系的省略版，而是一张完整的、老派个人博客的首页面。
+   左边是栏目，右边是搜索、小传、当月日历和归档。没有卡片，没有阴影。
+   ========================================================================== */
+
+html.view-simple {
+  --simple-sky: #a9d4e8;
+  --simple-paper: #f4f1e8;
+  --simple-paper-bright: #fbf9f1;
+  --simple-line: rgba(31, 33, 29, 0.16);
+  --simple-line-strong: rgba(31, 33, 29, 0.3);
+  --simple-sheet: 1160px;
+  --simple-pad: clamp(22px, 4.4vw, 56px);
+  --bg: var(--simple-paper);
+  --bg-deep: var(--simple-paper);
+  --ink: #1f211d;
+  --ink-soft: #4b4e46;
+  --muted: #7a7d72;
+  --line: var(--simple-line);
+  --line-strong: var(--simple-line-strong);
+  --accent: #1d5d78;
+  --accent-strong: #12445a;
+  --accent-soft: rgba(29, 93, 120, 0.3);
+  --accent-wash: rgba(29, 93, 120, 0.07);
+  --c-article: #8d4d22;
+  --c-photo: #1d6a63;
+  --c-album: #8d3e35;
+  --c-media: #4e4b8a;
+  background-color: var(--simple-sky);
+  background-image: none;
+  color-scheme: light;
+}
+
+html.view-simple body {
+  background-color: var(--simple-sky);
+  background-image: none;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* 首页 body 仍带着 cosmos-home 类名；旧规则的特异性更高，这里把天蓝色桌面还回来。 */
+html.view-simple body.cosmos-home {
+  background-color: var(--simple-sky);
+  background-image: none;
+}
+
+html.view-simple ::selection {
+  background: #1f211d;
+  color: #f4f1e8;
+}
+
+html.view-simple :focus-visible {
+  outline-color: var(--accent);
+}
+
+/* ------------------------------ 纸外框与页头 ------------------------------ */
+
+html.view-simple .site-header {
+  width: 100%;
+  max-width: var(--simple-sheet);
+  height: 56px;
+  margin-inline: auto;
+  background: var(--simple-paper);
+  border-bottom: 1px solid var(--simple-line);
+}
+
+html.view-simple .header-inner {
+  max-width: none;
+  padding-inline: var(--simple-pad);
+  gap: 16px;
+}
+
+html.view-simple .brand {
+  gap: 7px;
+  transition: none;
+}
+
+html.view-simple .brand:hover {
+  opacity: 1;
+}
+
+html.view-simple .brand-sub {
+  display: none;
+}
+
+html.view-simple .brand-mark {
+  width: 27px;
+  height: 27px;
+  margin-top: -2px;
+}
+
+html.view-simple .brand-name {
+  font-family: var(--font-sans);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+html.view-simple .header-right {
+  gap: 20px;
+}
+
+html.view-simple .site-nav {
+  gap: 20px;
+}
+
+html.view-simple .nav-link {
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+html.view-simple .nav-link.is-active {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+html.view-simple .nav-icon-btn {
+  width: 28px;
+  height: 28px;
+  color: var(--ink-soft);
+}
+
+html.view-simple .view-switch {
+  padding: 3px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 rgba(29, 93, 120, 0.45);
+  color: var(--accent);
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+}
+
+html.view-simple .view-switch:hover {
+  background: transparent;
+  color: var(--accent-strong);
+}
+
+/* ------------------------------ 纸面首页 ------------------------------ */
+
+html.view-simple .simple-main {
+  display: flex !important;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--simple-sheet);
+  min-height: calc(100vh - 56px);
+  margin-inline: auto;
+  padding: 0;
+  background: var(--simple-paper);
+  color: var(--ink);
+}
+
+html.view-simple .simple-wrap {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+html.view-simple .simple-intro {
+  padding: 32px var(--simple-pad) 0;
+}
+
+html.view-simple .simple-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(44px, 6.4vw, 64px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+html.view-simple .simple-overline {
+  margin-top: 9px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+html.view-simple .simple-desc {
+  max-width: 45em;
+  margin-top: 7px;
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+html.view-simple .simple-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 18px var(--simple-pad) 0;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--simple-line);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+html.view-simple .simple-index a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--ink-soft);
+  transition: color 0.15s ease;
+}
+
+html.view-simple .simple-index a span {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+html.view-simple .simple-index a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 两栏：正文在左，人间烟火在右 */
+
+html.view-simple .blog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 264px;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+  padding: 26px var(--simple-pad) 0;
+}
+
+html.view-simple .blog-main {
+  min-width: 0;
+}
+
+html.view-simple .blog-side {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+html.view-simple .simple-section {
+  margin-top: 34px;
+  scroll-margin-top: 20px;
+}
+
+html.view-simple .simple-section:first-child {
+  margin-top: 0;
+}
+
+html.view-simple .simple-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+html.view-simple .simple-section-head h2 {
+  font-family: var(--font-sans);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+html.view-simple .simple-count {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+html.view-simple .simple-empty {
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+/* 侧栏 */
+
+html.view-simple .side-block {
+  margin-bottom: 28px;
+}
+
+html.view-simple .side-block:last-child {
+  margin-bottom: 0;
+}
+
+html.view-simple .side-title {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+html.view-simple .side-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+html.view-simple .side-text-quiet {
+  color: var(--muted);
+}
+
+html.view-simple .side-search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  height: 38px;
+  padding: 0 10px 0 12px;
+  border: 1px solid #b5b1a5;
+  border-radius: 0;
+  background: var(--simple-paper-bright);
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+html.view-simple .side-search-btn svg {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  color: var(--ink-soft);
+}
+
+html.view-simple .side-search-btn:hover {
+  border-color: var(--ink-soft);
+  color: var(--ink-soft);
+}
+
+html.view-simple .simple-calendar {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--font-sans);
+}
+
+html.view-simple .simple-calendar caption {
+  padding: 0 0 5px;
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+html.view-simple .simple-calendar th {
+  padding: 4px 0 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--muted);
+}
+
+html.view-simple .simple-calendar td {
+  padding: 3px 0;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+html.view-simple .simple-calendar td.is-blank {
+  color: transparent;
+}
+
+html.view-simple .simple-calendar td.is-today {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+html.view-simple .simple-calendar td.is-today a {
+  color: var(--accent);
+}
+
+html.view-simple .simple-calendar td.has-post a {
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+html.view-simple .simple-calendar a:hover {
+  color: var(--accent);
+}
+
+html.view-simple .side-archive a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+html.view-simple .side-archive a span {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+html.view-simple .side-archive a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 主栏里的文章 / 照片 / 专辑 / 声音 */
+
+html.view-simple .simple-post {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--simple-line);
+}
+
+html.view-simple .simple-post-title {
+  font-family: var(--font-sans);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+html.view-simple .simple-post-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+html.view-simple .simple-post-meta {
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+html.view-simple .simple-post-excerpt {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+html.view-simple .simple-albums {
+  gap: 22px 16px;
+}
+
+html.view-simple .simple-media-item {
+  margin-bottom: 22px;
+  padding-bottom: 22px;
+}
+
+html.view-simple .simple-media-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+/* ------------------------------ 页脚 ------------------------------ */
+
+html.view-simple .site-footer {
+  width: 100%;
+  max-width: var(--simple-sheet);
+  margin-inline: auto;
+  padding: 0;
+  background: var(--simple-paper);
+}
+
+html.view-simple .footer-inner {
+  max-width: none;
+  padding: 15px var(--simple-pad);
+  border-top: 1px solid var(--simple-line);
+  color: var(--muted);
+  font-size: 12.5px;
+  letter-spacing: 0;
+}
+
+html.view-simple .simple-main .site-footer {
+  margin-top: 26px;
+  padding-bottom: 0;
+  background: transparent;
+}
+
+html.view-simple .simple-main .footer-inner {
+  padding-bottom: 15px;
+}
+
+/* ------------------------------ 文章、关于、404：同一张纸 ------------------------------ */
+
+html.view-simple .plain-page {
+  padding: 0;
+  background: transparent;
+}
+
+html.view-simple .plain-article,
+html.view-simple .post {
+  max-width: var(--simple-sheet);
+  margin-inline: auto;
+  padding: 44px var(--simple-pad) 56px;
+  background: var(--simple-paper);
+  min-height: 62vh;
+}
+
+html.view-simple .plain-article > *,
+html.view-simple .post > * {
+  max-width: 800px;
+  margin-inline: auto;
+}
+
+html.view-simple .plain-title,
+html.view-simple .post-title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+html.view-simple .plain-head {
+  border-bottom-color: var(--simple-line);
+}
+
+html.view-simple .plain-kicker,
+html.view-simple .post-kicker {
+  display: none;
+}
+
+html.view-simple .plain-page.not-found {
+  max-width: var(--simple-sheet);
+  min-height: 62vh;
+  margin-inline: auto;
+  padding: 70px var(--simple-pad);
+  background: var(--simple-paper);
+}
+
+html.view-simple .not-found .wrap-narrow {
+  max-width: 800px;
+}
+
+html.view-simple .prose {
+  color: var(--ink-soft);
+}
+
+html.view-simple .back-line a:hover,
+html.view-simple .text-link:hover,
+html.view-simple .text-btn:hover,
+html.view-simple .back-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------ 小屏：纸铺满屏幕，侧栏落到下方 ------------------------------ */
+
+@media (max-width: 880px) {
+  html.view-simple .blog-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-top: 22px;
+  }
+
+  html.view-simple .blog-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 32px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px solid var(--simple-line);
+  }
+
+  html.view-simple .side-block {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  html.view-simple .site-header {
+    height: 54px;
+  }
+
+  html.view-simple .header-inner {
+    padding-inline: 20px;
+    gap: 8px;
+  }
+
+  html.view-simple .brand {
+    gap: 5px;
+  }
+
+  html.view-simple .brand-mark {
+    width: 24px;
+    height: 24px;
+  }
+
+  html.view-simple .brand-name {
+    font-size: 19px;
+  }
+
+  html.view-simple .header-right {
+    gap: 13px;
+  }
+
+  html.view-simple .site-nav {
+    gap: 12px;
+  }
+
+  html.view-simple .nav-link {
+    font-size: 13px;
+  }
+
+  html.view-simple .nav-icon-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  html.view-simple .view-switch {
+    padding: 3px 0;
+    font-size: 12px;
+  }
+
+  html.view-simple .simple-intro {
+    padding: 27px 20px 0;
+  }
+
+  html.view-simple .simple-title {
+    font-size: 42px;
+  }
+
+  html.view-simple .simple-overline {
+    margin-top: 7px;
+    font-size: 14px;
+  }
+
+  html.view-simple .simple-desc {
+    margin-top: 6px;
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+
+  html.view-simple .simple-index {
+    gap: 6px 20px;
+    margin: 16px 20px 0;
+    padding-bottom: 10px;
+    font-size: 14px;
+  }
+
+  html.view-simple .blog-layout {
+    padding: 21px 20px 0;
+  }
+
+  html.view-simple .simple-section {
+    margin-top: 28px;
+  }
+
+  html.view-simple .simple-section-head h2 {
+    font-size: 20px;
+  }
+
+  html.view-simple .blog-side {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  html.view-simple .footer-inner {
+    padding-inline: 20px;
+  }
+
+  html.view-simple .plain-article,
+  html.view-simple .post {
+    padding: 30px 20px 42px;
+  }
+
+  html.view-simple .plain-page.not-found {
+    padding: 52px 20px;
   }
 }
