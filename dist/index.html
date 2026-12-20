@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page="home">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05070f">
+  <title>胡语录 · 狐与鹿·胡语录</title>
+  <meta name="description" content="胡语录，狐与鹿·胡语录。文字、照片、专辑封面，还有在听的声音，都收在这片小星系里。">
+  <meta name="author" content="胡">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="胡语录 · 狐与鹿·胡语录">
+  <meta property="og:description" content="胡语录，狐与鹿·胡语录。文字、照片、专辑封面，还有在听的声音，都收在这片小星系里。">
+  <meta property="og:site_name" content="胡语录">
+  <meta property="og:url" content="http://localhost:4321/">
+  
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="http://localhost:4321/">
+  
+  <script>try{if(localStorage.getItem('huyulu-view')==='simple')document.documentElement.classList.add('view-simple');}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="胡语录 · RSS" href="feed.xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+</head>
+<body class="cosmos-home" data-prefix="">
+  <div class="entrance-flash" aria-hidden="true"><span>不要恐慌</span></div>
+  <a class="skip-link" href="#main">跳到正文</a>
+  
+<header class="site-header">
+  <div class="wrap-wide header-inner">
+    <a class="brand" href="index.html" aria-label="胡语录 · 首页">
+      <span class="brand-seal" aria-hidden="true">胡</span>
+      <span class="brand-text">
+        <span class="brand-name">胡语录</span>
+        <span class="brand-sub">狐与鹿·胡语录</span>
+      </span>
+    </a>
+    <div class="header-right">
+      <nav class="site-nav" aria-label="主导航"><a class="nav-link is-active" data-nav="home" href="index.html" aria-current="page"><span class="only-cosmos">星系</span><span class="only-simple">文章</span></a><a class="nav-link" data-nav="about" href="about.html">关于</a></nav>
+      <button class="view-switch" type="button" data-view-toggle aria-label="切换到简约博客">
+        <span class="view-label-cosmos">离开星系</span><span class="view-label-simple">进入星系</span>
+      </button>
+      <button class="nav-icon-btn" type="button" data-search-open aria-label="搜索文章" title="搜索文章（按 / 键）"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
+    </div>
+  </div>
+</header>
+  
+<main id="main" class="cosmos-main">
+  <section class="cosmos" aria-label="胡语录 的小星系">
+    <div class="cosmos-sky" aria-hidden="true"></div>
+    <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+    <div class="cosmos-fallback" aria-hidden="true">
+      <span class="fallback-orbit fallback-orbit-1"></span>
+      <span class="fallback-orbit fallback-orbit-2"></span>
+      <span class="fallback-orbit fallback-orbit-3"></span>
+      <span class="fallback-orbit fallback-orbit-4"></span>
+      <span class="fallback-sun"></span>
+      <span class="fallback-planet fallback-planet-1"></span>
+      <span class="fallback-planet fallback-planet-2"></span>
+      <span class="fallback-planet fallback-planet-3"></span>
+      <span class="fallback-planet fallback-planet-4"></span>
+    </div>
+    <div class="orbit-labels">
+      <button class="planet-label" type="button" data-planet-open="article" data-planet-label="article" aria-controls="orbit-panel" aria-expanded="false" aria-label="文字，还空着，打开板块">
+      <span class="planet-label-dot" aria-hidden="true"></span>
+      <span class="planet-label-num">01</span>
+      <span class="planet-label-name">文字</span>
+      <span class="planet-label-count">空着</span>
+    </button>
+      <button class="planet-label" type="button" data-planet-open="photo" data-planet-label="photo" aria-controls="orbit-panel" aria-expanded="false" aria-label="照片，还空着，打开板块">
+      <span class="planet-label-dot" aria-hidden="true"></span>
+      <span class="planet-label-num">02</span>
+      <span class="planet-label-name">照片</span>
+      <span class="planet-label-count">空着</span>
+    </button>
+      <button class="planet-label" type="button" data-planet-open="album" data-planet-label="album" aria-controls="orbit-panel" aria-expanded="false" aria-label="专辑，还空着，打开板块">
+      <span class="planet-label-dot" aria-hidden="true"></span>
+      <span class="planet-label-num">03</span>
+      <span class="planet-label-name">专辑</span>
+      <span class="planet-label-count">空着</span>
+    </button>
+      <button class="planet-label" type="button" data-planet-open="media" data-planet-label="media" aria-controls="orbit-panel" aria-expanded="false" aria-label="声音，还空着，打开板块">
+      <span class="planet-label-dot" aria-hidden="true"></span>
+      <span class="planet-label-num">04</span>
+      <span class="planet-label-name">声音</span>
+      <span class="planet-label-count">空着</span>
+    </button>
+    </div>
+    <p class="cosmos-loading" data-cosmos-loading>正在点亮星系…</p>
+  </section>
+
+  <div class="cosmos-ui">
+    <div class="wrap-wide cosmos-ui-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="kicker-dot" aria-hidden="true"></span><span>Don't Panic</span><span class="kicker-slash" aria-hidden="true">/</span><span>42</span></p>
+        <h1 class="hero-title">胡语录</h1>
+        <p class="hero-sub">狐与鹿·胡语录</p>
+        <p class="hero-desc">一片自己的小星系。文字、照片、专辑封面，还有在听的声音，都在各自的轨道上。</p>
+        <p class="hero-tip">别慌，随便点一颗行星。</p>
+      </div>
+      <div class="cosmos-bottom">
+        <nav class="orbit-index" aria-label="星系板块">
+      <button class="orbit-btn" type="button" data-planet-open="article" aria-controls="orbit-panel" aria-expanded="false">
+        <span class="orbit-btn-num" aria-hidden="true">01</span>
+        <span class="orbit-btn-name">文字</span>
+        <span class="orbit-btn-count">空着</span>
+      </button>
+      <button class="orbit-btn" type="button" data-planet-open="photo" aria-controls="orbit-panel" aria-expanded="false">
+        <span class="orbit-btn-num" aria-hidden="true">02</span>
+        <span class="orbit-btn-name">照片</span>
+        <span class="orbit-btn-count">空着</span>
+      </button>
+      <button class="orbit-btn" type="button" data-planet-open="album" aria-controls="orbit-panel" aria-expanded="false">
+        <span class="orbit-btn-num" aria-hidden="true">03</span>
+        <span class="orbit-btn-name">专辑</span>
+        <span class="orbit-btn-count">空着</span>
+      </button>
+      <button class="orbit-btn" type="button" data-planet-open="media" aria-controls="orbit-panel" aria-expanded="false">
+        <span class="orbit-btn-num" aria-hidden="true">04</span>
+        <span class="orbit-btn-name">声音</span>
+        <span class="orbit-btn-count">空着</span>
+      </button>
+        </nav>
+        <div class="cosmos-hint">
+          <span class="hint-desktop">拖动旋转 · 滚轮缩放 · 点击行星</span>
+          <span class="hint-touch">单指旋转 · 双指缩放 · 点按行星</span>
+          <span class="cosmos-copy">© 2026 胡语录 <span aria-hidden="true">·</span> 狐与鹿·胡语录</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-backdrop" data-panel-backdrop></div>
+  <aside class="orbit-panel" id="orbit-panel" data-panel aria-label="星系板块" aria-hidden="true">
+    <button class="panel-close" type="button" data-panel-close aria-label="关闭板块面板"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="panel-scroll" data-panel-scroll>
+      
+<section class="panel-view" data-panel-view="article" aria-labelledby="panel-title-article" hidden>
+  <header class="panel-head">
+    <p class="panel-kicker">PLANET 01 <span aria-hidden="true">/</span> PROSE</p>
+    <h2 class="panel-title" id="panel-title-article">文字<span class="panel-title-count">空着</span></h2>
+    <p class="panel-sub">写下来的东西</p>
+  </header>
+  <div class="panel-body">
+    
+<div class="panel-empty">
+  <span class="panel-empty-glyph" aria-hidden="true">文</span>
+  <p class="panel-empty-line">还没有文章。等想写了，再把它放到这颗行星上。</p>
+  <p class="panel-empty-small">这一格先空着。想写的时候，再打开它。</p>
+</div>
+  </div>
+</section>
+
+<section class="panel-view" data-panel-view="photo" aria-labelledby="panel-title-photo" hidden>
+  <header class="panel-head">
+    <p class="panel-kicker">PLANET 02 <span aria-hidden="true">/</span> PHOTO</p>
+    <h2 class="panel-title" id="panel-title-photo">照片<span class="panel-title-count">空着</span></h2>
+    <p class="panel-sub">看见的光</p>
+  </header>
+  <div class="panel-body">
+    
+<div class="panel-empty">
+  <span class="panel-empty-glyph" aria-hidden="true">照</span>
+  <p class="panel-empty-line">还没有照片。以后拍的，会一张张贴在这里。</p>
+  <p class="panel-empty-small">这一格先空着。以后慢慢补。</p>
+</div>
+  </div>
+</section>
+
+<section class="panel-view" data-panel-view="album" aria-labelledby="panel-title-album" hidden>
+  <header class="panel-head">
+    <p class="panel-kicker">PLANET 03 <span aria-hidden="true">/</span> ALBUM</p>
+    <h2 class="panel-title" id="panel-title-album">专辑<span class="panel-title-count">空着</span></h2>
+    <p class="panel-sub">反复听的封面</p>
+  </header>
+  <div class="panel-body">
+    
+<div class="panel-empty">
+  <span class="panel-empty-glyph" aria-hidden="true">辑</span>
+  <p class="panel-empty-line">还没有专辑封面。以后会把这一格排满。</p>
+  <p class="panel-empty-small">这一格先空着。以后慢慢补。</p>
+</div>
+  </div>
+</section>
+
+<section class="panel-view" data-panel-view="media" aria-labelledby="panel-title-media" hidden>
+  <header class="panel-head">
+    <p class="panel-kicker">PLANET 04 <span aria-hidden="true">/</span> SIGNAL</p>
+    <h2 class="panel-title" id="panel-title-media">声音<span class="panel-title-count">空着</span></h2>
+    <p class="panel-sub">在播放的流媒体</p>
+  </header>
+  <div class="panel-body">
+    
+<div class="panel-empty">
+  <span class="panel-empty-glyph" aria-hidden="true">声</span>
+  <p class="panel-empty-line">还没有声音。以后想放的音乐、视频、直播，会在这里响起来。</p>
+  <p class="panel-empty-small">这一格先空着。以后慢慢补。</p>
+</div>
+  </div>
+</section>
+    </div>
+    <div class="panel-foot" aria-hidden="true"><span>GUIDE TO THE GALAXY</span><span>DON'T PANIC</span></div>
+  </aside>
+</main>
+
+<main id="simple-main" class="simple-main">
+  <div class="simple-wrap">
+    <header class="simple-intro">
+      <p class="simple-overline">狐与鹿·胡语录</p>
+      <h1 class="simple-title">胡语录</h1>
+      <p class="simple-desc">一片自己的小星系。文字、照片、专辑封面，还有在听的声音，都在各自的轨道上。</p>
+    </header>
+    <nav class="simple-index" aria-label="简约版分区"><a href="#words">文字</a><a href="#photos">照片</a><a href="#albums">专辑</a><a href="#sound">声音</a></nav>
+    
+<section class="simple-section" id="words" aria-labelledby="simple-title-article">
+  <header class="simple-section-head">
+    <h2 id="simple-title-article">文字</h2>
+    <span class="simple-count">还没有</span>
+  </header>
+  <p class="simple-empty">还没有文章。想写的时候，这里会出现第一篇。</p>
+</section>
+
+<section class="simple-section" id="photos" aria-labelledby="simple-title-photo">
+  <header class="simple-section-head">
+    <h2 id="simple-title-photo">照片</h2>
+    <span class="simple-count">还没有</span>
+  </header>
+  <p class="simple-empty">还没有照片。以后拍的会放在这里。</p>
+</section>
+
+<section class="simple-section" id="albums" aria-labelledby="simple-title-album">
+  <header class="simple-section-head">
+    <h2 id="simple-title-album">专辑</h2>
+    <span class="simple-count">还没有</span>
+  </header>
+  <p class="simple-empty">还没有专辑。以后听过的封面会排在这里。</p>
+</section>
+
+<section class="simple-section" id="sound" aria-labelledby="simple-title-media">
+  <header class="simple-section-head">
+    <h2 id="simple-title-media">声音</h2>
+    <span class="simple-count">还没有</span>
+  </header>
+  <p class="simple-empty">还没有声音。以后想放的歌和影像会在这里播放。</p>
+</section>
+  </div>
+  
+<footer class="site-footer">
+  <div class="wrap-wide footer-inner">
+    <p class="footer-copy">© 2026 胡语录 · 狐与鹿·胡语录</p>
+    <p class="footer-links"><a href="index.html">首页</a><a href="about.html">关于</a><a href="feed.xml">RSS</a></p>
+  </div>
+</footer>
+</main>
+  
+  
+<div class="search-overlay" data-search hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索文章">
+    <div class="search-bar">
+      <span class="search-bar-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+      <input class="search-input" type="search" placeholder="搜标题、标签或正文…" aria-label="搜索文章关键词" autocomplete="off" spellcheck="false" data-search-input>
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><kbd>Esc</kbd></button>
+    </div>
+    <div class="search-results" data-search-results></div>
+    <div class="search-foot">
+      <span>只有文章会被搜到</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择　<kbd>Enter</kbd> 打开　<kbd>Esc</kbd> 关闭</span>
+    </div>
+  </div>
+</div>
+  <script defer src="assets/app.js"></script>
+  
+</body>
+</html>

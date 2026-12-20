@@ -1,0 +1,12 @@
+{
+  "name": "shiguang-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "胡语录 · 狐与鹿·胡语录，一堵放文字、照片、专辑和声音的墙（零依赖）",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "preview": "node scripts/serve.mjs"
+  }
+}
