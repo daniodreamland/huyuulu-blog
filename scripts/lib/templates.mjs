@@ -135,6 +135,7 @@ function footer(site, prefix) {
 <footer class="site-footer">
   <div class="wrap-wide footer-inner">
     <p class="footer-copy">© ${new Date().getFullYear()} ${esc(site.title)} · ${esc(site.subtitle || '')}</p>
+    <p class="footer-visits" data-visit-box hidden>本站访问 <span data-visit="site_pv">—</span> 次 · 访客 <span data-visit="site_uv">—</span> 人</p>
     <p class="footer-links"><a href="${prefix}index.html">首页</a><a href="${prefix}about.html">关于</a><a href="${prefix}feed.xml">RSS</a></p>
   </div>
 </footer>`;
@@ -224,6 +225,7 @@ export function layout({
   ${cosmos ? '' : footer(site, prefix)}
   ${searchModal()}
   <script defer src="${prefix}assets/app.js"></script>
+  <script defer src="${prefix}assets/visits.js"></script>
   ${
     dev
       ? `<script>(function(){try{var es=new EventSource('/__dev/events');es.addEventListener('reload',function(){location.reload()});es.addEventListener('build-error',function(e){console.error('实时预览构建失败',e.data||e)})}catch(e){}})();</script>`
@@ -613,7 +615,7 @@ export function renderHome({ site, items = [], posts = [], counts = {} }) {
         <div class="cosmos-hint">
           <span class="hint-desktop">拖动旋转 · 滚轮缩放 · 点击行星</span>
           <span class="hint-touch">单指旋转 · 双指缩放 · 点按行星</span>
-          <span class="cosmos-copy">© ${year} ${esc(site.title)} <span aria-hidden="true">·</span> ${esc(site.subtitle || '')}</span>
+          <span class="cosmos-copy">© ${year} ${esc(site.title)} <span aria-hidden="true">·</span> ${esc(site.subtitle || '')}<span class="cosmos-views" data-visit-box hidden> <span aria-hidden="true">·</span> 访问 <span data-visit="site_pv">—</span> 次</span></span>
         </div>
       </div>
     </div>
@@ -682,7 +684,7 @@ export function renderPost({ site, post, prefix = '../' }) {
     <header class="post-head">
       <p class="post-kicker">胡语录 <span aria-hidden="true">/</span> 文字行星</p>
       <h1 class="post-title">${esc(post.title)}</h1>
-      <p class="post-meta"><time datetime="${esc(post.date)}">${longDate(post.date)}</time><span aria-hidden="true">/</span><span>约 ${esc(String(post.readingMinutes || 1))} 分钟</span>${tags ? `<span class="post-tags">${tags}</span>` : ''}</p>
+      <p class="post-meta"><time datetime="${esc(post.date)}">${longDate(post.date)}</time><span aria-hidden="true">/</span><span>约 ${esc(String(post.readingMinutes || 1))} 分钟</span><span class="post-views" data-visit-box hidden><span aria-hidden="true">/</span><span>阅读 <span data-visit="page_pv">—</span> 次</span></span>${tags ? `<span class="post-tags">${tags}</span>` : ''}</p>
     </header>
     ${cover}
     <div class="prose">

@@ -1346,6 +1346,17 @@ body.panel-open .orbit-panel {
   opacity: 0.5;
 }
 
+.post-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-views > span[aria-hidden] {
+  opacity: 0.5;
+}
+
 .post-tags {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1687,6 +1698,21 @@ body.panel-open .orbit-panel {
 
 .footer-links a:hover {
   color: var(--accent);
+}
+
+.footer-visits {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.9;
+}
+
+.footer-visits[hidden],
+.post-views[hidden],
+.cosmos-views[hidden] {
+  display: none;
+}
+
+.cosmos-views {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ------------------------------ 搜索弹层 ------------------------------ */
