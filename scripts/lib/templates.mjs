@@ -215,6 +215,25 @@ export function layout({
   <link rel="icon" type="image/svg+xml" href="${prefix}assets/favicon.svg">
   <link rel="alternate" type="application/rss+xml" title="${esc(site.title)} · RSS" href="${prefix}feed.xml">
   <link rel="stylesheet" href="${prefix}assets/styles.css">
+  ${
+    site.baiduTongjiId
+      ? `<script>
+/* 百度统计：只在正式网址上加载，本地预览（localhost / 127.0.0.1）不发送统计 */
+(function () {
+  var h = location.hostname;
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+  if (!h || h === 'localhost' || h === '127.0.0.1' || h === '::1' || h === '[::1]' || /\\.local$/i.test(h)) return;
+  window._hmt = window._hmt || [];
+  var hm = document.createElement('script');
+  hm.src = 'https://hm.baidu.com/hm.js?${esc(site.baiduTongjiId)}';
+  hm.async = true;
+  var first = document.getElementsByTagName('script')[0];
+  if (first && first.parentNode) first.parentNode.insertBefore(hm, first);
+  else document.head.appendChild(hm);
+})();
+</script>`
+      : ''
+  }
   ${cosmos ? `<script type="importmap">{"imports":{"three":"./${prefix}assets/vendor/three.module.min.js"}}</script>` : ''}
 </head>
 <body class="${esc(bodyClass)}" data-prefix="${prefix}">
@@ -615,7 +634,7 @@ export function renderHome({ site, items = [], posts = [], counts = {} }) {
         <div class="cosmos-hint">
           <span class="hint-desktop">拖动旋转 · 滚轮缩放 · 点击行星</span>
           <span class="hint-touch">单指旋转 · 双指缩放 · 点按行星</span>
-          <span class="cosmos-copy">© ${year} ${esc(site.title)} <span aria-hidden="true">·</span> ${esc(site.subtitle || '')}<span class="cosmos-views" data-visit-box hidden> <span aria-hidden="true">·</span> 访问 <span data-visit="site_pv">—</span> 次</span></span>
+          <span class="cosmos-copy">© ${year} ${esc(site.title)} <span aria-hidden="true">·</span> ${esc(site.subtitle || '')}<span class="cosmos-views" data-visit-box hidden> <span aria-hidden="true">·</span> 访问 <span data-visit="site_pv">—</span> 次 · 访客 <span data-visit="site_uv">—</span> 人</span></span>
         </div>
       </div>
     </div>
