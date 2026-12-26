@@ -312,6 +312,18 @@ function loadPosts(config, warnings) {
 
 /* ---------------------------------- 读取照片 ---------------------------------- */
 
+const PHOTO_THUMB_DIR = path.join(CONTENT, 'images', 'thumbs');
+
+/* 照片缩略图：content/images/thumbs/<原文件名去扩展名>.webp（没有就退回原图） */
+function photoThumbFor(name) {
+  const base = path.basename(name, path.extname(name));
+  for (const ext of ['.webp', '.jpg', '.jpeg']) {
+    const candidate = `${base}${ext}`;
+    if (fs.existsSync(path.join(PHOTO_THUMB_DIR, candidate))) return `/images/thumbs/${candidate}`;
+  }
+  return '';
+}
+
 function loadPhotos(warnings) {
   const dir = path.join(CONTENT, 'photos');
   const files = listFiles(dir).filter((f) => IMAGE_EXTS.has(path.extname(f).toLowerCase()));
@@ -323,7 +335,7 @@ function loadPhotos(warnings) {
     const file = entry.file || entry.src;
     if (!file) continue;
     if (/^https?:\/\//i.test(file)) {
-      items.push({ kind: 'photo', src: file, caption: entry.caption || '', date: cleanDate(entry.date), alt: entry.alt || entry.caption || '' });
+      items.push({ kind: 'photo', src: file, thumb: '', caption: entry.caption || '', date: cleanDate(entry.date), alt: entry.alt || entry.caption || '' });
       continue;
     }
     const name = path.basename(file);
@@ -332,12 +344,12 @@ function loadPhotos(warnings) {
       continue;
     }
     used.add(name);
-    items.push({ kind: 'photo', src: `/photos/${toPosix(file).replace(/^\/+/, '')}`, caption: entry.caption || titleFromFile(name), date: cleanDate(entry.date), alt: entry.alt || entry.caption || titleFromFile(name) });
+    items.push({ kind: 'photo', src: `/photos/${toPosix(file).replace(/^\/+/, '')}`, thumb: photoThumbFor(name), caption: entry.caption || titleFromFile(name), date: cleanDate(entry.date), alt: entry.alt || entry.caption || titleFromFile(name) });
   }
 
   for (const name of files.filter((f) => !used.has(f)).sort().reverse()) {
     const caption = titleFromFile(name);
-    items.push({ kind: 'photo', src: `/photos/${name}`, caption, date: '', alt: caption });
+    items.push({ kind: 'photo', src: `/photos/${name}`, thumb: photoThumbFor(name), caption, date: '', alt: caption });
   }
   return items;
 }

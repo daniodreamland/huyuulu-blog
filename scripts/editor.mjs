@@ -36,10 +36,28 @@ const VIDEO_EXTS = new Set(['.mp4', '.webm', '.m4v', '.ogv']);
 const MEDIA_EXTS = new Set([...AUDIO_EXTS, ...VIDEO_EXTS]);
 const UPLOAD_RULES = {
   images: IMAGE_EXTS,
+  thumbs: IMAGE_EXTS,
   photos: IMAGE_EXTS,
   albums: IMAGE_EXTS,
   media: MEDIA_EXTS,
 };
+
+function uploadDirFor(key) {
+  return key === 'thumbs' ? path.join(CONTENT, 'images', 'thumbs') : path.join(CONTENT, key);
+}
+
+/* 删掉照片时，顺手删掉 content/images/thumbs/ 下对应的缩略图（存在才删） */
+function removePhotoThumbs(name) {
+  const base = path.basename(String(name || ''), path.extname(String(name || '')));
+  for (const ext of ['.webp', '.jpg', '.jpeg']) {
+    const thumb = path.join(CONTENT, 'images', 'thumbs', base + ext);
+    try {
+      if (fs.existsSync(thumb)) fs.unlinkSync(thumb);
+    } catch {
+      /* 删不掉就留着，不影响构建 */
+    }
+  }
+}
 const EXTRA_MIME = {
   '.m4a': 'audio/mp4',
   '.aac': 'audio/aac',
@@ -775,7 +793,7 @@ async function handleApi(req, res, url) {
     const name = sanitizeFilename(searchParams.get('name') || 'file');
     const ext = path.extname(name).toLowerCase();
     if (!rule.has(ext)) throw httpError(400, `这里不能放 ${ext || '这种'} 文件。`);
-    const targetDir = path.join(CONTENT, dirKey);
+    const targetDir = uploadDirFor(dirKey);
     fs.mkdirSync(targetDir, { recursive: true });
     const dest = path.join(targetDir, name);
     const overwrite = searchParams.get('overwrite') === '1';
@@ -812,7 +830,7 @@ async function handleApi(req, res, url) {
       ok: true,
       name,
       size,
-      url: `/${dirKey}/${encodeURIComponent(name)}`,
+      url: `${dirKey === 'thumbs' ? '/images/thumbs' : '/' + dirKey}/${encodeURIComponent(name)}`,
       build: b,
     });
   }
@@ -827,6 +845,7 @@ async function handleApi(req, res, url) {
     const full = path.join(CONTENT, dirKey, raw);
     if (!fs.existsSync(full) || !fs.statSync(full).isFile()) throw httpError(404, '这个文件已经不在了。');
     fs.unlinkSync(full);
+    if (dirKey === 'photos') removePhotoThumbs(raw);
     const b = await queueBuild();
     return sendJson(res, 200, { ok: true, build: b });
   }
@@ -911,7 +930,10 @@ async function handleStatic(req, res, url) {
   if (decoded === '/' || decoded === '/index.html') {
     return void serveFile(req, res, path.join(EDITOR_DIR, 'index.html'));
   }
-  if (decoded === '/fox.svg' || decoded === '/favicon.svg') {
+  if (decoded === '/favicon.svg') {
+    return void serveFile(req, res, path.join(ASSETS_DIR, 'favicon.svg'));
+  }
+  if (decoded === '/fox.svg') {
     return void serveFile(req, res, path.join(ASSETS_DIR, 'fox.svg'));
   }
   if (decoded.startsWith('/editor/')) {

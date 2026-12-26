@@ -113,7 +113,7 @@ function header(site, prefix, active) {
 <header class="site-header">
   <div class="wrap-wide header-inner">
     <a class="brand" href="${prefix}index.html" aria-label="${esc(site.title)} · 首页">
-      <img class="brand-mark" src="${prefix}assets/fox.svg" width="30" height="30" alt="" aria-hidden="true">
+      <span class="brand-mark" aria-hidden="true"><span class="bm-a">^·.·^&amp;</span><span class="bm-b">Y-.-Y</span></span>
       <span class="brand-text">
         <span class="brand-name">${esc(site.title)}</span>
         <span class="brand-sub">${esc(site.subtitle || '')}</span>
@@ -270,9 +270,12 @@ function panelArticle(item) {
 function panelPhoto(item) {
   const src = assetUrl(item.src || '', '');
   if (!src) return '';
+  const thumb = item.thumb ? assetUrl(item.thumb, '') : '';
   return `
 <figure class="panel-photo">
-  <img src="${esc(src)}" alt="${esc(item.caption || '胡语录的照片')}" loading="lazy" decoding="async">
+  <a class="photo-link" href="${esc(src)}" target="_blank" rel="noopener" title="查看原图">
+    <img src="${esc(thumb || src)}" alt="${esc(item.caption || '胡语录的照片')}" loading="lazy" decoding="async">
+  </a>
   ${item.caption || item.date ? `<figcaption>${esc(item.caption || '')}${item.caption && item.date ? ' · ' : ''}${item.date ? `<time datetime="${esc(item.date)}">${dotDate(item.date)}</time>` : ''}</figcaption>` : ''}
 </figure>`;
 }
@@ -378,10 +381,13 @@ function simpleArticle(item) {
 function simplePhoto(item) {
   const src = assetUrl(item.src || '', '');
   if (!src) return '';
+  const thumb = item.thumb ? assetUrl(item.thumb, '') : '';
   const caption = [item.caption, item.date ? dotDate(item.date) : ''].filter(Boolean).join(' · ');
   return `
 <figure class="simple-photo">
-  <img src="${esc(src)}" alt="${esc(item.caption || item.alt || '胡语录的照片')}" loading="lazy" decoding="async">
+  <a class="photo-link" href="${esc(src)}" target="_blank" rel="noopener" title="查看原图">
+    <img src="${esc(thumb || src)}" alt="${esc(item.caption || item.alt || '胡语录的照片')}" loading="lazy" decoding="async">
+  </a>
   ${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}
 </figure>`;
 }
